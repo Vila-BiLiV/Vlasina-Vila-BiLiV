@@ -1,5 +1,155 @@
 @import "variables";
 
+body {
+    margin: 0;
+}
+
 header{
-    background-color: $glavna_boja;
+    color: aquamarine;
+    background-image:url("../../images/header opt.webp");
+    min-height: 80vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+}
+
+.navbar {
+    width: 100%;
+    padding: $navbar_padding;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: $bela_boja;
+        text-decoration: none;
+
+        .logo-icon {
+            font-size: 35px;
+        }
+
+        strong {
+            display: block;
+            font-size: 28px;
+            font-family: Georgia, serif;
+        }
+
+        small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-align: center;
+        }
+    }
+
+    .nav-menu {
+        box-sizing: border-box;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+
+        ul {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            gap: $nav_gap;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            white-space: nowrap;
+
+            a {
+                color: $bela_boja;
+                text-decoration: none;
+                font-size: 20px;
+                transition: $transition;
+
+                &:hover {
+                    color: $tekst_boja;
+                }
+            }
+        }
+
+        .nav-button {
+            background-color: $sekundarna_boja;
+            color: $bela_boja;
+            padding: 14px 22px;
+            border-radius: $border_radius;
+            text-decoration: none;
+            transition: $transition;
+
+            &:hover {
+                background-color: $hover_boja;
+            }
+        }
+    }
+
+    #menu-toggle {
+        display: none;
+    }
+
+    .hamburger {
+        display: none;
+        cursor: pointer;
+    }
+}
+
+// RESPONSIVE DESIGN
+
+@media (max-width: $tablet) {
+
+    .navbar {
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 102;
+
+            span {
+                width: 27px;
+                height: 3px;
+                background-color: $bela_boja;
+                border-radius: $small_radius;
+            }
+        }
+
+        .nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: $glavna_boja;
+            padding: 30px 20px;
+            flex: initial;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+
+            ul {
+                position: static;
+                transform: none;
+                flex-direction: column;
+                gap: 25px;
+            }
+        }
+
+        #menu-toggle:checked ~ .nav-menu {
+            display: flex;
+        }
+    }
 }

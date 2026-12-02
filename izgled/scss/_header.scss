@@ -2,18 +2,86 @@
 
 body {
     margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
 }
-
+//SLIKA
 header{
-    color: aquamarine;
     background-image:url("../../images/header opt.webp");
     min-height: 80vh;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+//HEADER TEXT
+}
+.podnaslov-header{
+    padding-top: clamp(90px, 70vh, 220px);
+    transform: translateY(80px);
+    font-size: 40px;
+    color: $textb-header;
+    padding-left: clamp(30px, 5vh, 60px);
+}
+.vls{
+    font-size: 60px;
+}
+.opish{
+padding-top: clamp(90px, 7vh, 170px);
+padding-left: clamp(30px, 5vh, 60px);
+ color: $textb-header;
+ font-size: 24px;
+margin-top: 0px;}
+ 
+ .rezrv{
+    align-self: flex-start;
+    background-color: $sekundarna_boja;
+    color: $bela_boja;
+    padding: 14px 22px;
+    margin-top: 0;
+    margin-left: clamp(30px, 5vh, 60px);
+    border-radius: $border_radius;
+    text-decoration: none;
+    transition: $transition;
 
+    &:hover {
+        background-color: $hover_boja;
+        }}
+
+.features {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: $glavna_boja;
+    padding: 35px 6%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+
+    .feature {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: $bela_boja;
+
+        i {
+            font-size: 30px;
+            color: $tekst_boja;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        p {
+            font-size: 12px;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+    }
 }
 
+//NAVBAR
 .navbar {
     width: 100%;
     padding: $navbar_padding;
@@ -30,7 +98,7 @@ header{
         display: flex;
         align-items: center;
         gap: 10px;
-        color: $bela_boja;
+        color: $textb-header;
         text-decoration: none;
 
         .logo-icon {
@@ -110,6 +178,23 @@ header{
 // RESPONSIVE DESIGN
 
 @media (max-width: $tablet) {
+    .podnaslov-header {
+        font-size: clamp(24px, 3vw, 30px);
+        padding-top: clamp(140px, 22vh, 180px);
+    }
+
+    .vls {
+        font-size: clamp(38px, 5vw, 46px);
+    }
+
+    .opish {
+        font-size: clamp(18px, 2.2vw, 20px);
+    }
+
+    .rezrv {
+        align-self: center;
+        margin-left: 0;
+    }
 
     .navbar {
 
@@ -150,6 +235,61 @@ header{
 
         #menu-toggle:checked ~ .nav-menu {
             display: flex;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .podnaslov-header {
+        font-size: clamp(18px, 5vw, 24px);
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-top: clamp(120px, 18vh, 150px);
+        transform: translateY(40px);
+        text-align: center;
+    }
+
+    .vls {
+        font-size: clamp(28px, 8vw, 38px);
+    }
+
+    .opish {
+        font-size: clamp(16px, 4.2vw, 18px);
+        line-height: 1.5;
+        text-align: center;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-top: 24px;
+        margin-left: auto;
+        margin-right: auto;
+
+        br {
+            display: none;
+        }
+    }
+
+}
+// TABLET
+
+@media (max-width: $tablet) {
+    .features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+// TELEFON
+
+@media (max-width: 550px) {
+    .features {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 30px 8%;
+
+        .feature {
+            gap: 20px;
+
+            i {
+                font-size: 26px;
+            }
         }
     }
 }

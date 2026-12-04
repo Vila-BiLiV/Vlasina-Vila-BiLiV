@@ -212,5 +212,101 @@ header {
       gap: 20px; }
       .features .feature i {
         font-size: 26px; } }
+.sve1b {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr;
+  column-gap: 30px;
+  align-items: center;
+  width: calc(100% - 50px);
+  margin: 25px auto; }
+
+.trislike {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  column-gap: 15px;
+  row-gap: 10px;
+  width: 100%;
+  height: 450px;
+  margin-top: -80px; }
+  .trislike img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px; }
+  .trislike img:first-child {
+    grid-row: 1/3; }
+
+.dvtext1b {
+  margin: clamp(15px, 3vw, 40px) auto;
+  margin-top: clamp(-20px, 7vw, -20px);
+  transform: translateY(90px); }
+
+.naslov1b {
+  text-align: center;
+  text-transform: uppercase;
+  color: #192b1d; }
+
+.navnaslov1b {
+  text-align: center;
+  color: #344c32;
+  font-size: 30px; }
+
+.text1b {
+  font-size: 23px;
+  text-align: center; }
+
+.stavka {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px; }
+
+.pogodnosti {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center; }
+  .pogodnosti .check-circle {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background-color: #22c55e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    flex-shrink: 0; }
+  .pogodnosti p {
+    margin: 0; }
+
+.zoverlay {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); }
+  .zoverlayactive {
+    display: flex;
+    align-items: center;
+    justify-content: center; }
+
+.popupprozor {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative; }
+  .popupprozor .close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 25px;
+    border: none;
+    background: none;
+    cursor: pointer; }
 
 /*# sourceMappingURL=main.css.map */

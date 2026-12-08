@@ -47,82 +47,142 @@
     </header>
     <main id="pocetna" tabindex="-1">
         <div class="intro">
-            <section class="hero wrap" aria-labelledby="hero-title">
-                <div class="hero-copy">
-                    <p class="eyebrow">Vlasinsko jezero</p>
-                    <h1 id="hero-title">Odmor na Vlasini <em>u Vili BiLiV</em></h1>
-                    <p>Vikendica za dane kraj jezera i večeri uz roštilj u dvorištu.</p>
-                    <div class="hero-actions">
-                        <a class="button button-light" href="#termin">Izaberi termin <span aria-hidden="true">↗</span></a>
-                        <a class="text-link" href="#vikendica">Pogledaj vikendicu <span aria-hidden="true">↓</span></a>
+            <section class="hero" aria-labelledby="hero-title">
+                <picture class="hero-picture">
+                    <source media="(max-width: 720px)" srcset="images/vila-hero-m.webp" width="800" height="753">
+                    <img class="hero-photo" src="images/vila-hero.webp" width="1944" height="809" fetchpriority="high"
+                        alt="Vila BiLiV sa drvenim balkonom, okružena šumom">
+                </picture>
+                <div class="hero-inner wrap">
+                    <div class="hero-copy">
+                        <p class="eyebrow">Vlasinsko jezero</p>
+                        <h1 id="hero-title">Odmor na Vlasini <em>u Vili BiLiV</em></h1>
+                        <p>Vikendica za dane kraj jezera i večeri uz roštilj u dvorištu.</p>
+                        <div class="hero-actions">
+                            <a class="button button-light" href="#termin">Izaberi termin <span aria-hidden="true">↗</span></a>
+                            <a class="text-link" href="#vikendica">Pogledaj vikendicu <span aria-hidden="true">↓</span></a>
+                        </div>
                     </div>
-                </div>
-                <div class="hero-media">
-                    <picture>
-                        <source media="(max-width: 600px)" srcset="images/vila-640.webp">
-                        <img class="hero-photo" src="images/header%20opt.webp" srcset="images/vila-640.webp 640w, images/header%20opt.webp 1000w"
-                            sizes="(max-width: 720px) 90vw, (max-width: 1000px) 49vw, 660px" width="1000" height="750" fetchpriority="high"
-                            alt="Vila BiLiV sa drvenim balkonom i travnjakom ispred kuće">
-                    </picture>
                     <a class="hero-weather" href="#vreme"><span>Vreme na Vlasini <span id="hero-weather" role="status"></span></span><span aria-hidden="true">↗</span></a>
-                </div>
-            </section>
-
-            <section class="booking wrap" id="termin" aria-labelledby="booking-title" tabindex="-1">
-                <div class="booking-intro">
-                    <h2 id="booking-title">Planirajte boravak</h2>
-                    <p>Onlajn rezervacije su u pripremi.</p>
-                </div>
-                <form id="booking-form" novalidate hidden>
-                    <div class="booking-fields">
-                        <div class="field">
-                            <label for="arrival">Dolazak</label>
-                            <input id="arrival" name="arrival" type="date" required aria-describedby="arrival-error">
-                            <span class="field-error" id="arrival-error"></span>
-                        </div>
-                        <div class="field">
-                            <label for="departure">Odlazak</label>
-                            <input id="departure" name="departure" type="date" required aria-describedby="departure-error">
-                            <span class="field-error" id="departure-error"></span>
-                        </div>
-                        <div class="field">
-                            <label for="guests">Broj gostiju</label>
-                            <input id="guests" name="guests" type="number" min="1" step="1" value="2" required aria-describedby="guests-error">
-                            <span class="field-error" id="guests-error"></span>
-                        </div>
-                        <button class="button" type="submit">Prikaži prognozu <span aria-hidden="true">↓</span></button>
-                    </div>
-                </form>
-                <div class="stay-weather" id="stay-weather" tabindex="-1" aria-labelledby="stay-weather-title" hidden>
-                    <h3 id="stay-weather-title">Prognoza za vaš boravak</h3>
-                    <p id="stay-dates" class="stay-dates"></p>
-                    <p id="stay-weather-status" role="status"></p>
-                    <ul id="stay-weather-days" class="weather-days" aria-label="Prognoza po danima" tabindex="0" hidden></ul>
                 </div>
             </section>
         </div>
 
-        <section class="villa wrap section-space" id="vikendica" aria-labelledby="villa-title" tabindex="-1">
-            <a class="villa-photo" href="images/body2.webp" data-gallery data-reveal>
-                <img src="images/body2.webp" srcset="images/dnevna-560.webp 560w, images/body2.webp 900w"
-                    sizes="(max-width: 720px) 92vw, 48vw" width="900" height="675" loading="lazy" decoding="async"
-                    alt="Dnevna soba Vile BiLiV sa garniturom i drvenim stolom">
-                <span aria-hidden="true">↗</span>
-            </a>
-            <div class="villa-copy">
+        <div class="stay-composition">
+            <img class="composition-leaves" src="images/lisce-luka.webp" alt="" width="1040" height="693" loading="lazy" decoding="async" aria-hidden="true" data-reveal>
+            <div class="wrap composition-grid">
+                <section class="booking" id="termin" aria-labelledby="booking-title" tabindex="-1" data-reveal>
+                    <div class="booking-intro">
+                        <h2 id="booking-title">Isplanirajte boravak</h2>
+                        <p>Onlajn rezervacije su u pripremi.</p>
+                    </div>
+                    <form id="booking-form" novalidate hidden>
+                        <div class="booking-fields">
+                            <div class="field">
+                                <label for="arrival">Dolazak</label>
+                                <input id="arrival" name="arrival" type="date" required aria-describedby="arrival-error">
+                                <span class="field-error" id="arrival-error"></span>
+                            </div>
+                            <div class="field">
+                                <label for="departure">Odlazak</label>
+                                <input id="departure" name="departure" type="date" required aria-describedby="departure-error">
+                                <span class="field-error" id="departure-error"></span>
+                            </div>
+                            <div class="field">
+                                <label for="guests">Broj gostiju</label>
+                                <input id="guests" name="guests" type="number" min="1" step="1" value="2" required aria-describedby="guests-error">
+                                <span class="field-error" id="guests-error"></span>
+                            </div>
+                            <button class="button" type="submit">Prikaži prognozu za boravak <span aria-hidden="true">↓</span></button>
+                        </div>
+                    </form>
+                    <div class="stay-weather" id="stay-weather" tabindex="-1" aria-labelledby="stay-weather-title" hidden>
+                        <h3 id="stay-weather-title">Prognoza za vaš boravak</h3>
+                        <p id="stay-dates" class="stay-dates"></p>
+                        <p id="stay-weather-status" role="status"></p>
+                        <ul id="stay-weather-days" class="weather-days" aria-label="Prognoza po danima" tabindex="0" hidden></ul>
+                    </div>
+                </section>
+                <section class="reviews" id="recenzije" aria-labelledby="reviews-title" tabindex="-1">
+                    <div class="reviews-overview" data-reveal>
+                        <div>
+                            <h2 id="reviews-title">Recenzije gostiju</h2>
+                            <p class="reviews-score"><strong>9,5</strong> / 10</p>
+                            <p class="reviews-verdict">Izuzetan</p>
+                            <p>12 recenzija na Booking.com-u</p>
+                        </div>
+                    </div>
+                    <div class="review-grid" id="review-slides" tabindex="0" role="region" aria-label="Recenzije gostiju, listanje strelicama" data-reveal>
+                        <article class="review-card">
+                            <header><h3>Dragana</h3><p>Srbija · <time datetime="2025-08">objavljeno avgusta 2025.</time></p><strong>10 / 10</strong></header>
+                            <blockquote>Kuća je veoma prostrana i udobna.</blockquote>
+                            <small>Citat · original na srpskom</small>
+                        </article>
+                        <article class="review-card">
+                            <header><h3>Bogdanova</h3><p><time datetime="2025-04">Objavljeno aprila 2025.</time></p><strong>10 / 10</strong></header>
+                            <p>Porodica je kuvala u opremljenoj kuhinji i probala domaće proizvode. Prijali su im priroda i mir van sezone. Smatraju da bi infrastruktura mogla da bude bolja.</p>
+                            <small>Sažetak prevoda · original na bugarskom</small>
+                        </article>
+                        <article class="review-card">
+                            <header><h3>Miroslav_Rusev</h3><p><time datetime="2024-11">Objavljeno novembra 2024.</time></p><strong>10 / 10</strong></header>
+                            <blockquote>Vila je veoma romantična i mirna.</blockquote>
+                            <small>Prevod · original na bugarskom</small>
+                        </article>
+                    </div>
+                    <div class="review-controls" hidden>
+                        <button type="button" class="review-arrow" id="review-prev" aria-label="Prethodna recenzija" aria-controls="review-slides">←</button>
+                        <p id="review-position" role="status"></p>
+                        <button type="button" class="review-arrow" id="review-next" aria-label="Sledeća recenzija" aria-controls="review-slides">→</button>
+                    </div>
+                    <details class="review-more">
+                        <summary>Ocene po kategorijama i još utisaka</summary>
+                        <dl class="reviews-categories" aria-label="Ocene po kategorijama">
+                            <div><dt>Osoblje</dt><dd>9,6</dd></div>
+                            <div><dt>Sadržaji</dt><dd>9,5</dd></div>
+                            <div><dt>Čistoća</dt><dd>9,1</dd></div>
+                            <div><dt>Udobnost</dt><dd>9,1</dd></div>
+                            <div class="reviews-category-wide"><dt>Odnos cene i kvaliteta</dt><dd>9,6</dd></div>
+                            <div><dt>Lokacija</dt><dd>9,6</dd></div>
+                            <div><dt>Besplatan Wi‑Fi</dt><dd>10</dd></div>
+                        </dl>
+                        <dl class="reviews-categories">
+                            <div><dt>Neil</dt><dd>8,0 / 10</dd></div>
+                        </dl>
+                    </details>
+                    <a class="text-link" href="https://www.booking.com/hotel/rs/biliv-surdulica.sr.html">Sve recenzije na Booking.com-u <span aria-hidden="true">↗</span></a>
+                </section>
+            </div>
+        </div>
+
+        <section class="villa wrap section-space" id="vikendica" aria-labelledby="villa-title" tabindex="-1" data-leaf-motion>
+            <div class="villa-media">
+                <span class="villa-leaves" aria-hidden="true" data-reveal><i></i><i></i><i></i></span>
+                <a class="villa-photo" href="images/body2.webp" data-gallery data-reveal>
+                    <img src="images/body2.webp" srcset="images/dnevna-560.webp 560w, images/body2.webp 900w"
+                        sizes="(max-width: 720px) 92vw, 48vw" width="900" height="675" loading="lazy" decoding="async"
+                        alt="Dnevna soba Vile BiLiV sa garniturom i drvenim stolom">
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+            <div class="villa-copy" data-reveal>
                 <p class="eyebrow">O vikendici</p>
                 <h2 id="villa-title">Mesto za predah posle dana napolju</h2>
                 <p>Okupite se u dnevnoj sobi, sedite na natkrivenoj terasi ili spremite ručak na roštilju u dvorištu.</p>
-                <ul class="amenities">
-                    <li><svg class="line-icon" aria-hidden="true"><use href="#icon-parking"/></svg>Parking</li>
-                    <li><svg class="line-icon" aria-hidden="true"><use href="#icon-wifi"/></svg>Wi-Fi</li>
-                    <li><svg class="line-icon" aria-hidden="true"><use href="#icon-grill"/></svg>Roštilj</li>
-                    <li><svg class="line-icon" aria-hidden="true"><use href="#icon-tv"/></svg>Total TV</li>
+                <ul class="amenities" data-reveal>
+                    <li><span class="amenity-badge"><svg class="line-icon" aria-hidden="true"><use href="#icon-parking"/></svg><span>Parking</span></span></li>
+                    <li><span class="amenity-badge"><svg class="line-icon" aria-hidden="true"><use href="#icon-wifi"/></svg><span>Wi-Fi</span></span></li>
+                    <li><span class="amenity-badge"><svg class="line-icon" aria-hidden="true"><use href="#icon-grill"/></svg><span>Roštilj</span></span></li>
+                    <li><span class="amenity-badge"><svg class="line-icon" aria-hidden="true"><use href="#icon-tv"/></svg><span>Total TV</span></span></li>
                 </ul>
+                <a class="text-link villa-map-link" href="https://www.google.com/maps?cid=705808894514304633" target="_blank" rel="noopener noreferrer" aria-label="Vlasina na mapi, otvara se u novoj kartici">
+                    <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+                    Vlasina na mapi <span aria-hidden="true">↗</span>
+                </a>
             </div>
         </section>
 
-        <section class="gallery section-space" id="galerija" aria-labelledby="gallery-title" tabindex="-1">
+        <section class="gallery section-space" id="galerija" aria-labelledby="gallery-title" tabindex="-1" data-leaf-motion>
+            <span class="gallery-leaves" aria-hidden="true" data-reveal><i></i><i></i><i></i><i></i><i></i></span>
             <div class="wrap">
                 <div class="section-heading gallery-heading">
                     <div>
@@ -167,51 +227,7 @@
             </div>
         </section>
 
-        <section class="reviews section-space" id="recenzije" aria-labelledby="reviews-title" tabindex="-1">
-            <div class="wrap">
-                <div class="reviews-overview">
-                    <div>
-                        <h2 id="reviews-title">Recenzije gostiju</h2>
-                        <p class="reviews-score"><strong>9,5</strong> / 10</p>
-                        <p class="reviews-verdict">Izuzetan</p>
-                        <p>12 recenzija na Booking.com-u</p>
-                    </div>
-                    <dl class="reviews-categories" aria-label="Ocene po kategorijama">
-                        <div><dt>Osoblje</dt><dd>9,6</dd></div>
-                        <div><dt>Sadržaji</dt><dd>9,5</dd></div>
-                        <div><dt>Čistoća</dt><dd>9,1</dd></div>
-                        <div><dt>Udobnost</dt><dd>9,1</dd></div>
-                        <div class="reviews-category-wide"><dt>Odnos cene i kvaliteta</dt><dd>9,6</dd></div>
-                        <div><dt>Lokacija</dt><dd>9,6</dd></div>
-                        <div><dt>Besplatan Wi‑Fi</dt><dd>10</dd></div>
-                    </dl>
-                </div>
-                <div class="review-grid">
-                    <article class="review-card">
-                        <header><h3>Dragana</h3><p>Srbija · <time datetime="2025-08">objavljeno avgusta 2025.</time></p><strong>10 / 10</strong></header>
-                        <p>Dragana ističe ljubazne domaćine, blizinu jezera i mir. Kuća joj je bila prostrana i udobna.</p>
-                        <small>Sažetak · original na srpskom</small>
-                    </article>
-                    <article class="review-card">
-                        <header><h3>Bogdanova</h3><p><time datetime="2025-04">Objavljeno aprila 2025.</time></p><strong>10 / 10</strong></header>
-                        <p>Porodica je kuvala u opremljenoj kuhinji i probala domaće proizvode. Prijali su im priroda i mir van sezone. Smatraju da bi infrastruktura mogla da bude bolja.</p>
-                        <small>Sažetak prevoda · original na bugarskom</small>
-                    </article>
-                    <article class="review-card">
-                        <header><h3>Miroslav_Rusev</h3><p><time datetime="2024-11">Objavljeno novembra 2024.</time></p><strong>10 / 10</strong></header>
-                        <p>Vila je veoma romantična i mirna.</p>
-                        <small>Prevod · original na bugarskom</small>
-                    </article>
-                </div>
-                <details class="review-more">
-                    <summary>Još utisaka gostiju</summary>
-                    <dl class="reviews-categories">
-                        <div><dt>Neil</dt><dd>8,0 / 10</dd></div>
-                    </dl>
-                </details>
-                <a class="button" href="https://www.booking.com/hotel/rs/biliv-surdulica.sr.html">Sve recenzije na Booking.com-u <span aria-hidden="true">↗</span></a>
-            </div>
-        </section>
+
 
         <section class="destination wrap section-space" id="vlasina" aria-labelledby="destination-title" tabindex="-1">
             <div>
@@ -224,7 +240,7 @@
                     <a class="text-link" href="https://www.serbia.travel/sr-lat/vlasinsko-jezero/">Vodič kroz Vlasinsko jezero <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
-            <div class="weather-panel" id="vreme" tabindex="-1" aria-labelledby="weather-title">
+            <div class="weather-panel" id="vreme" tabindex="-1" aria-labelledby="weather-title" data-reveal>
                 <div class="weather-current">
                     <h3 id="weather-title">Vreme na Vlasinskom jezeru</h3>
                     <p id="weather-status" role="status">Vremenski podaci trenutno nisu dostupni.</p>
@@ -243,7 +259,7 @@
         </section>
 
         <section class="closing" id="kontakt" aria-labelledby="closing-title">
-            <div class="wrap closing-inner">
+            <div class="wrap closing-inner" data-reveal>
                 <div>
                     <h2 id="closing-title">Kada biste na Vlasinu?</h2>
                     <p>Izaberite datume i pogledajte prognozu za dane boravka.</p>

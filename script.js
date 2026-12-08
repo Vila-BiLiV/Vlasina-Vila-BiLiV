@@ -100,6 +100,82 @@ form.addEventListener('submit', (event) => {
     if (!stayWeather.hidden) stayWeather.focus();
 });
 
+const reviews = document.querySelector('#recenzije');
+const reviewTrack = reviews.querySelector('#review-slides');
+const reviewSlides = [...reviews.querySelectorAll('.review-card')];
+const reviewPosition = reviews.querySelector('#review-position');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const wideReviews = matchMedia('(min-width: 1200px)');
+let activeReview = 0;
+
+function visibleReviewCount() {
+    return wideReviews.matches ? 2 : 1;
+}
+
+function setActiveReview(index) {
+    activeReview = index;
+    const end = index + visibleReviewCount();
+    reviewSlides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i < index || i >= end)));
+    const range = end === index + 1 ? String(end) : (index + 1) + '–' + end;
+    reviewPosition.textContent = range + ' / ' + reviewSlides.length;
+    reviewPosition.setAttribute('aria-label', 'Recenzije ' + range + ' od ' + reviewSlides.length);
+}
+
+function showReview(index, animate = true) {
+    const positions = reviewSlides.length - visibleReviewCount() + 1;
+    const next = (index + positions) % positions;
+    setActiveReview(next);
+    reviewTrack.scrollTo({
+        left: reviewSlides[next].offsetLeft - reviewSlides[0].offsetLeft,
+        behavior: animate && !reducedMotion.matches ? 'smooth' : 'instant'
+    });
+}
+
+function closestReview() {
+    const start = reviewSlides[0].offsetLeft + reviewTrack.scrollLeft;
+    return reviewSlides.slice(0, reviewSlides.length - visibleReviewCount() + 1).reduce((nearest, slide, index) =>
+        Math.abs(slide.offsetLeft - start) < Math.abs(reviewSlides[nearest].offsetLeft - start) ? index : nearest, 0);
+}
+
+reviews.classList.add('is-enhanced');
+reviews.querySelector('.review-controls').hidden = false;
+reviews.querySelector('#review-prev').addEventListener('click', () => showReview(activeReview - 1));
+reviews.querySelector('#review-next').addEventListener('click', () => showReview(activeReview + 1));
+reviewTrack.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showReview(activeReview + (event.key === 'ArrowRight' ? 1 : -1));
+});
+reviewTrack.addEventListener('scrollend', () => {
+    const nearest = closestReview();
+    if (nearest !== activeReview) setActiveReview(nearest);
+});
+
+let reviewDrag;
+reviewTrack.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    reviewDrag = { id: event.pointerId, x: event.clientX, left: reviewTrack.scrollLeft };
+    reviewTrack.setPointerCapture(event.pointerId);
+});
+reviewTrack.addEventListener('pointermove', event => {
+    if (reviewDrag?.id !== event.pointerId) return;
+    const distance = event.clientX - reviewDrag.x;
+    if (Math.abs(distance) < 6 && !reviewTrack.classList.contains('is-dragging')) return;
+    reviewTrack.classList.add('is-dragging');
+    reviewTrack.scrollLeft = reviewDrag.left - distance;
+});
+reviewTrack.addEventListener('lostpointercapture', () => {
+    if (!reviewDrag) return;
+    const nearest = closestReview();
+    reviewDrag = undefined;
+    if (reviewTrack.classList.contains('is-dragging')) {
+        reviewTrack.classList.remove('is-dragging');
+        showReview(nearest);
+    }
+});
+showReview(0, false);
+wideReviews.addEventListener('change', () => showReview(Math.min(activeReview, reviewSlides.length - visibleReviewCount()), false));
+
 const galleryItems = [
     ...document.querySelectorAll('#galerija [data-gallery]'),
     document.querySelector('.villa-photo')
@@ -167,15 +243,24 @@ photo.addEventListener('pointerup', event => {
 });
 photo.addEventListener('pointercancel', () => { swipeStart = undefined; });
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
+if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
+            const element = entry.target;
+            if (!entry.isIntersecting || (entry.intersectionRatio < 0.08 && !element.matches('.gallery-item'))) continue;
+            element.classList.remove('reveal-pending');
+            if (!element.contains(document.activeElement)) element.classList.add('is-revealed');
+            observer.unobserve(element);
         }
-    }, { threshold: 0.15 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: [0, 0.08] });
 
-    document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+    document.querySelectorAll('[data-reveal]').forEach(element => {
+        element.classList.add('reveal-pending');
+        observer.observe(element);
+    });
+
+    const leafObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.target.classList.toggle('leaves-in-view', entry.isIntersecting));
+    });
+    document.querySelectorAll('[data-leaf-motion]').forEach(section => leafObserver.observe(section));
 }

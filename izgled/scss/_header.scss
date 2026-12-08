@@ -29,35 +29,39 @@
 .nav-button { padding-inline: 20px; }
 .hamburger { display: none; }
 
-.intro { background: linear-gradient($glavna_boja 0 calc(100% - 74px), $ivory calc(100% - 74px)); }
 .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
-    gap: clamp(20px, 3vw, 55px);
-    align-items: center;
-    padding-block: clamp(25px, 3vw, 45px) clamp(24px, 3vw, 42px);
+    position: relative;
+    isolation: isolate;
+    background: $glavna_boja;
 }
-.hero h1 { font-size: clamp(37px, 4.25vw, 72px); }
+.hero-picture, .hero::before {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.hero-picture { z-index: -2; }
+.hero::before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(90deg, #111f15e8 0%, #111f15a3 36%, #111f1530 62%, transparent 85%);
+}
+.hero-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(510px, 74vh, 700px);
+    padding-block: 52px 72px;
+}
+.hero-copy { max-width: min(58%, 670px); }
+.hero h1 { font-size: clamp(42px, 5.2vw, 78px); }
 .hero h1 em { display: block; color: $tekst_boja; }
 .hero-copy > p:not(.eyebrow) { color: #e1e6d8; max-width: 33ch; font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); margin: 20px 0 24px; }
 .hero-actions { display: flex; gap: 4px 20px; align-items: center; flex-wrap: wrap; }
 .hero-photo {
     width: 100%;
-    height: auto;
-    aspect-ratio: 1.43;
+    height: 100%;
     object-fit: cover;
-    object-position: 63% 51%;
-    border-radius: $small_radius;
-}
-
-@keyframes hero-enter {
-    from { opacity: .72; transform: translateY(7px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: no-preference) {
-    .hero h1 { animation: hero-enter 360ms $ease both; }
-    .hero-copy > p:not(.eyebrow) { animation: hero-enter 360ms 45ms $ease both; }
-    .hero-actions { animation: hero-enter 360ms 90ms $ease both; }
+    object-position: 63% 47%;
 }
 
 @media (max-width: $tablet) {
@@ -109,10 +113,13 @@
     .nav-menu :focus-visible { outline-color: #936b2d; }
 }
 @media (max-width: 720px) {
-    .hero { grid-template-columns: 1fr; gap: 16px; padding-block: 23px 14px; }
+    .hero-inner { min-height: 550px; align-items: end; padding-block: 275px 38px; }
+    .hero-copy { max-width: none; }
+    .hero-picture { height: 430px; }
+    .hero::before { background: linear-gradient(180deg, transparent 18%, #192b1d26 37%, #192b1dcf 60%, $glavna_boja 78%); }
     .hero h1 { font-size: clamp(37px, 10.3vw, 58px); }
     .hero-copy > p:not(.eyebrow) { margin-block: 13px 14px; }
-    .hero-photo { aspect-ratio: 1.77; object-position: 58% 47%; }
+    .hero-photo { object-position: 60% 21%; }
     .hero-actions { column-gap: 13px; }
     .hero-actions .button { padding-inline: 12px; }
     .hero-actions .text-link { font-size: .9375rem; }
